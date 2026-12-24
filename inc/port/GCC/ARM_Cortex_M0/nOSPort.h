@@ -68,23 +68,23 @@ __attribute__( ( always_inline ) ) static inline void _SetCONTROL (uint32_t r)
 __attribute__( ( always_inline ) ) static inline uint32_t _GetPRIMASK (void)
 {
     uint32_t r;
-    __asm volatile ("MRS %0, PRIMASK" : "=r" (r));
+    __asm volatile ("MRS %0, PRIMASK" : "=r" (r) :: "memory");
     return r;
 }
 
 __attribute__( ( always_inline ) ) static inline void _SetPRIMASK (uint32_t r)
 {
-    __asm volatile ("MSR PRIMASK, %0" :: "r" (r));
+    __asm volatile ("MSR PRIMASK, %0" :: "r" (r) : "memory");
 }
 
 __attribute__( ( always_inline ) ) static inline void _DSB (void)
 {
-    __asm volatile ("DSB");
+    __asm volatile ("DSB" ::: "memory");
 }
 
 __attribute__( ( always_inline ) ) static inline void _ISB (void)
 {
-    __asm volatile ("ISB");
+    __asm volatile ("ISB" ::: "memory");
 }
 
 __attribute__( ( always_inline ) ) static inline void _NOP (void)
@@ -94,12 +94,12 @@ __attribute__( ( always_inline ) ) static inline void _NOP (void)
 
 __attribute__( ( always_inline ) ) static inline void _DI (void)
 {
-    __asm volatile ("CPSID I");
+    __asm volatile ("CPSID I" ::: "memory");
 }
 
 __attribute__( ( always_inline ) ) static inline void _EI (void)
 {
-    __asm volatile ("CPSIE I");
+    __asm volatile ("CPSIE I" ::: "memory");
 }
 
 #define nOS_EnterCritical(sr)                                                   \
