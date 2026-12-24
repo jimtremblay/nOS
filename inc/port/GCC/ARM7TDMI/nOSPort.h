@@ -26,13 +26,13 @@ typedef uint32_t                            nOS_StatusReg;
 __attribute__( ( always_inline ) ) static inline uint32_t _GetCPSR (void)
 {
     uint32_t r;
-    __asm volatile ("MRS %0, CPSR" : "=r" (r));
+    __asm volatile ("MRS %0, CPSR" : "=r" (r) :: "memory");
     return r;
 }
 
 __attribute__( ( always_inline ) ) static inline void _SetCPSR (uint32_t r)
 {
-    __asm volatile ("MSR CPSR, %0" :: "r" (r));
+    __asm volatile ("MSR CPSR, %0" :: "r" (r) : "cc", "memory");
 }
 
 __attribute__( ( always_inline ) ) static inline void _NOP (void)
@@ -53,6 +53,7 @@ __attribute__( ( always_inline ) ) static inline void _DI (void)
         "ORR    R0, R0, #0xC0                       \n"
         "MSR    CPSR, R0                            \n"
         "LDMIA  SP!, {R0}                           \n"
+        ::: "cc", "memory"
     );
 }
 
@@ -64,6 +65,7 @@ __attribute__( ( always_inline ) ) static inline void _EI (void)
         "BIC    R0, R0, #0xC0                       \n"
         "MSR    CPSR, R0                            \n"
         "LDMIA  SP!, {R0}                           \n"
+        ::: "cc", "memory"
     );
 }
 
